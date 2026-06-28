@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para As</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(180deg, #1C1C1C, #111);
+      color: #F7EFA6;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 40px 20px;
+      overflow-x: hidden;
+      background-attachment: fixed;
+    }
+
+    .container {
+      max-width: 480px;
+      width: 100%;
+      animation: fadeInPage 1.2s ease forwards;
+    }
+
+    @keyframes fadeInPage {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #F4E58C;
+      text-align: center;
+      letter-spacing: 0.5px;
+      text-shadow: 0 0 12px rgba(244, 229, 140, 0.25);
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      font-weight: 300;
+      text-align: center;
+      color: #F7EFA6;
+      opacity: 0.9;
+      margin-bottom: 35px;
+    }
+
+    .section {
+      background: rgba(247, 239, 166, 0.05);
+      border: 1px solid rgba(247, 239, 166, 0.15);
+      border-radius: 16px;
+      padding: 26px 22px;
+      margin-bottom: 32px;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      display: none;
+      animation: fadeSlide 0.7s ease forwards;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .text {
+      font-size: 1rem;
+      font-weight: 300;
+      color: #F7EFA6;
+      line-height: 1.7;
+      opacity: 0.95;
+    }
+
+    .btn {
+      background: #F7EFA6;
+      color: #1C1C1C;
+      padding: 14px 22px;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: 0.25s ease;
+      width: 100%;
+      margin-top: 18px;
+      box-shadow: 0 6px 16px rgba(247, 239, 166, 0.25);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(247, 239, 166, 0.35);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 4px 12px rgba(247, 239, 166, 0.2);
+    }
+
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: var(--color);
+      border-radius: 50%;
+      top: var(--y);
+      left: var(--x);
+      pointer-events: none;
+      animation: caer 2.4s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+      box-shadow: 0 0 12px var(--color);
+      filter: blur(0.5px);
+    }
+
+    @keyframes caer {
+      from { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      to { transform: translateY(120vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body onload="confetiEntrada()">
+
+  <div class="container">
+
+    <h1>Feliz cumpleaños, As ;)</h1>
+
+    <p class="subtitle">Esto es un pequeño resumen de todo el regalo</p>
+
+    <div id="sec1" class="section" style="display:block;">
+      <p class="text">
+        Feliz cumple. Hoy quiero magnificar tu existencia y la manera en la cual permaneces en la mía, ha sido un sin fin de casualidades que nos hayamos conocido y agradezco la dicha de compartir nuestra esencia y día a día.
+      </p>
+      <button class="btn" onclick="mostrar('sec2')">Continuar</button>
+    </div>
+
+    <div id="sec2" class="section">
+      <p class="text">
+        No importa las cosas que eventualmente nos puedan alejar, genuinamente yo te siento cerca cada día, y mientras miremos el mismo cielo y estrellas significa que todo se puede (Aunque no estoy seguro si acá se ve lo mismo que allá JAJAJ).
+      </p>
+      <button class="btn" onclick="mostrar('sec3')">Siguiente</button>
+    </div>
+
+    <div id="sec3" class="section">
+      <p class="text">
+        Okay, al momento de pensar qué regalarte estaba perdido entre mil opciones, haciendo análisis y demás para saber cuál podría ser el mejor, y después de todo recordé algo que me dijiste hace un montón de tiempo, así que espero que te guste de verdad ;)
+        <br><br>
+        Este es el momento de abrir el paquete wuwuwu.
+      </p>
+      <button class="btn" onclick="mostrar('sec4')">Presionar una vez abierto</button>
+    </div>
+
+    <div id="sec4" class="section">
+      <p class="text">
+        Presiona el botón cuando hayas abierto tu regalo físico.
+      </p>
+      <button class="btn" onclick="redirigir()">Ir al regalo</button>
+    </div>
+
+  </div>
+
+  <script>
+    function confetiEntrada() {
+      for (let i = 0; i < 55; i++) crearConfeti();
+    }
+
+    function crearConfeti() {
+      const confeti = document.createElement("div");
+      confeti.classList.add("confetti");
+
+      const colores = ["#F7EFA6", "#F4E58C", "#FFE8A3", "#FFD97D"];
+      confeti.style.setProperty("--color", colores[Math.floor(Math.random() * colores.length)]);
+
+      const x = Math.random() * window.innerWidth;
+      const y = Math.random() * window.innerHeight * 0.1;
+
+      confeti.style.setProperty("--x", x + "px");
+      confeti.style.setProperty("--y", y + "px");
+
+      document.body.appendChild(confeti);
+
+      setTimeout(() => confeti.remove(), 2600);
+    }
+
+    function mostrar(id) {
+      const section = document.getElementById(id);
+      section.style.display = "block";
+      section.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function redirigir() {
+      window.location.href = "regalo.html";
+    }
+  </script>
+
+</body>
+</html>
